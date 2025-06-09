@@ -1,0 +1,272 @@
+"For one, the Apollo program was willing to take on a mountain of risk vs. Artemis."
+I have written about this before on Reddit. They had one engine on the LEM to blast off from the moon. They obviously could not test on the moon before they landed. There was no backup solution. There was no redundancy. They took massive risk to make this happen.
+And the design tested to hell and back to make sure it was as close to 100% reliable as possible (including Apollo 9 and 10). Thats the fun of having 5%+ of the national budget to play with.
+"And that's the real thing. Really hate this tech company ""move fast and break things"" mentality on this thread, NASA wasn't successful because it was staffed by cowboys, they were successful because they had the budget to test everything so thoroughly thta they could LOOK like cowboys at the pointy end"
+"What is interesting is the Michael Collins perspective. If they failed to get off the moon, he would have the final decision to leave them. He would have had to desert them and leave them to their eventual death."
+"Because they'd gamed through every single outcome and made plans for each and every one. They fact that they made a plan for it doesn't mean the thought it would happen, they were just that thorough."
+The lunar ascent engine was designed in such a way as to minimize failure points through simplicity starting with hypergolic fuels. Mix the two fuel components together and they will ignite.
+I mean you can say that about anything though. Let’s pray that the Saturn rocket doesn’t explode on the launchpad. Let’s pray that I don’t get into a car crash on the way to work. They had the utmost confidence in NASA that these devices were well engineered and every expectation that they would work as designed
+"There is some truth in what you said. Neil took manual control because the intended site was a boulder field. He flew past it. Buzz left the radar on which overloaded the memory buffer (1201,1202 alarms) which caused the computer to reboot. And as everyone pointed out, death was not on the line but abort. All that being said, Apollo was still very dangerous."
+"1: When going down to the moon they left the rendezvous computer program running, it had not been rehearsed this way, but at the time it felt safer, just in case they had to abort the descent. It was only supposed to be turned on when trying to rendezvous, an insanely complex process that Buzz had learned to calculate in case the computer couldn’t do it."
+"2: When the craft was slowing down the angle of the craft felt weird (but it wasn’t), Neil interfered and changed the angle. Changing the angle caused the fuel to slosh in the tank, triggering a low fuel warning that caused the computer to crash because it was overloaded because the rendezvous computer program was running and shouldn’t have been. EDIT: this is probably incorrect, see comments below."
+"Maybe because of the above human things the craft would have landed on the moon in the correct place, and Neil wouldn’t have had to steer it away from those rocks and craters, and it would have been a seamless landing. But what superheroes they are to me, out of this world."
+I am amazed no one died with all the things that occurred that were not as planned.
+"2: When the craft was slowing down the angle of the craft felt weird (but it wasn’t), Neil interfered and changed the angle. Changing the angle caused the fuel to slosh in the tank, triggering a low fuel warning that caused the computer to crash because it was overloaded because the rendezvous computer program was running and shouldn’t have been."
+"I think you've got some things mixed up here. The 1201/1202 errors did come from the rendezvous radar system, but it was a hardware problem - the power supplies that operated the antenna positioning system, the position sensor system, and the AGC were spec'd as needing to be frequency locked, but not phase locked. This meant that there was a slight chance every time you turned the system on that their power supplies would be out of phase with each other. Lucky day, during the powered descent the toggle switch was set and the power supplies ended up frequency locked but significantly out of phase."
+"This resulted in a massively backwards/incorrect antenna servo position reads to flood the AGC, which would then issue movement commands, which would continue to read bad positions, which would then require more corrections from the AGC, and so on and so on. This consumed about 13% of active CPU time during a very CPU-intensive portion of the flight - more than the CPU could actually process each cycle. IIRC this caused the ""unfinished"" work to start piling up, eventually resulting in the system to basically ""hot reboot"" to clear the excessive low-priority tasks to resume the high priority tasks of landing."
+"Reference: Don Eyles, computer systems engineer on the Apollo LEM"
+Edit: I should mention that fuel slosh was an issue (IIRC they added yet more baffles to the tanks to reduce it further) but entirely unrelated to the AGC program error
+It also had a specific mission goal; put a man on the moon and return him safely by 1969.
+"What is the goal of Artemis? I'm not sure anyone really knows. It feels like the biggest motivation was and is keeping the space shuttle hardware manufacturers working. Beyond that, it's feels motivated by some wistful feeling that we ought to be doing something in space with people, and the ISS is boring."
+the goal of artemis is to build a base on the moon to be used as a stepping stone for mars.
+"I think “test run” is a better word here. Setting up a base on the moon will be much much easier than on Mars. We can learn, develop, and test many things on the moon more easily to prepare for a Mars base."
+Yes I came to post the same thing. The phrase stepping stone has a couple of meanings. The idea of the moon as a stepping stone to Mars is a metaphor.
+"Transit time and launch windows are a huge barrier though, and limits any options if something goes wrong. On the moon, it’s comparatively simple in the event of disaster on the base to get home compared to Mars. On Mars there may be no choice, but to just die."
+I think cutting our teeth on the moon at least to test the systems needed for long term habitation without resupply from Earth is safer on the moon than mars.
+"Isn’t there only like a small window where it’s feasible to travel between here and Mars? Aka if you are on Mars, you are there at least 1 or 2 years before it’s even possible to come back?"
+"Yep the mars transfer window. It’s every 26 months. It’s still possible to get back at other times but it’s quite a bit tougher, likely requiring a significant amount more fuel."
+Or a significantly longer travel time (like might as well have waited travel time)
+"Is the transfer window long enough to land a man on Mars, load him up and bring him home?"
+"How equal are subsequent transfer windows? Are the effects of orbital eccentricity (I know Mars orbit is somewhat more eccentric than Earth’s) and inclination (we’re in the ecliptic but that’s just by definition, so obviously Mars isn’t) significant?"
+"Pretty much, but think of the advantages. Martian atmosphere means delivering cargo to its surface costs about as much as to the moon, thanks to aerobraking. The atmosphere also means Mars dust isn't made of tiny sharp spikes like lunar dust; it's been eroded by wind. Plus you can pressurize it and use it to generate methane."
+"Also, Mars has subsurface water. Lunar water is pretty much limited to craters, which means living in permanent darkness, complicating solar power."
+We have these things that you can transfer electricity from one place to another. I think theyre called wires. Forgive my sarcasm. Is there something I'm missing about the special challenges the moon provides?
+"Martian water is also free in the atmosphere -- not a lot, but enough that we've seen water frost form overnight."
+I wonder if they will take the plot of 'for all mankind' and redirect bennu into orbit around the moon so the moonbase gets funding? How much lithium hiding in bennu?
+"Agreed, much better to get all the bugs out now"
+"And when the inevitable unknown unknowns cause screwups, you’re never more than 3 days from home"
+"Most folks don't know that Mars' soil is 5% clingy deadly chlorine, where even tiny exposure is beyond the safe human (and plant) limits.. and then there are the ""planetwide, month-long"" dust storms.."
+Are you sure it’s “on” the moon? The gateway station which is part of Artemis is supposed to go into this weird HALO orbit of the moon. I would much prefer a surface base.
+"AS far as im aware, They want both a station and a moon base. Tho i dont understand why you would want a station around the moon when you could just have a moon base. It'd probably be healthier for astronauts to live and work on the moon than in zero g. At least the moon has some gravity."
+"First, because if you're going to have a permanent base on the moon with regular ships going back and forth between earth and the moon, you don't want each ship to have to carry its own lander all the way from earth's surface."
+"It's much more efficient if incoming ships, both manned ships and automated supply rockets, can dock at an orbital station and then astronauts can use Landers to shuttle back and forth from the surface."
+"Second, because the ship that carries the first manned mission to Mars is not going to be able to launch from Earth's surface. It will need to be assembled and fueled in orbit, and we'll need to do that work at a station."
+"Lunar orbit is also in some ways a better launch position for a Mars mission than Earth orbit, especially if we can bring water (fuel) up from the lunar surface."
+"Lunar orbit is also in some ways a better launch position for a Mars mission than Earth orbit, especially if we can bring water (fuel) up from the lunar surface."
+That just isn't how orbital mechanics works.
+"It takes about as much delta v to get from low Earth orbit (LEO) to lunar orbit as it does to go from LEO to Mars, or from lunar orbit to Mars. If you stop off in lunar orbit, that resets the delta v required to go to Mars to what it was from LEO (and them some, because the high speed of LEO gives an extra kick from the Oberth effect)."
+"According to SmartEveryday, the REAL reason for the gateway is because Orion doesn't have the delta v to land on the moon directly like Apollo did. It's all politics and contracts and lobby and people at nada coming up with solutions to all of this."
+"It's also that even if minimal, the amount of fuel you save by launching in a zero-g environment is still significant over launching in a 0.2g environment."
+"It's much more efficient if incoming ships, both manned ships and automated supply rockets, can dock at an orbital station and then astronauts can use Landers to shuttle back and forth from the surface."
+Why do they need a separate station for that? Could the 'station' not be the lander? I guess I should just go read the plan...
+"Ok, so yeah, initially they don't necessarily need Gateway and they can just dock directly with the lander, transfer their shit over and head down to the surface."
+"In the longer term Gateway is basically a deep-space replacement for ISS. They can do similar research there and it also serves as a staging point for lunar surface missions, which initially won't have any base-like infrastructure. So people can go from Earth to Gateway, then ride down to the surface for a few days to do a mission, come back to Gateway to drop of samples or whatever, get some more food and fuel, then maybe return to the surface again. In the meantime additional supplies can be sent from Earth and stashed on Gateway."
+That's a good plan. I guess those NASA folks know some things about stuff.
+"Once they've got a significant base on the surface built up Gateway might not be as useful as a staging point, but ISS will be long-gone by then, so they'll still want a deep-space orbital research platform. Though, by then they might have, like, a lunar space elevator or orbital tethers or something fancy like that ready to go and be scrapping Gateway as old, obsolete equipment."
+"Safe haven, for one. It's a place to park and safely maintain control of your vehicles (lander and return vehicle) when you aren't in them. It gives you a place to go if you need a safety from an emergency."
+"It's a relay, sending communications between the surface and Earth. This could be accomplished by a smaller platform but putting it in a station makes it servicable, upgradable, and offers redundancy to loads of systems and new mission opportunites."
+"It can store supplies, letting you position and safely store equipment in advance using more efficient, electric propulsion that is insuitable for a manned lunar transfer vehicle due to radiation and mission duration concerns."
+"It can allow different kinds of scientific missions. Telerobotically operated surface missions controlled from orbit is one aspect I've seen, I'm sure there are other candidates. This could be astronauts staying in orbit while a surface crew is operating or a specific, scientific mission that wouldn't be using a lander for some reason."
+There are tons of reasons to not need to be beholden to a location deep in a gravity well.
+Tho i dont understand why you would want a station around the moon when you could just have a moon base.
+"The real reason? The Orion spacecraft can't make it into and out of low lunar orbit. So the gateway orbit allows it to make it to a lunar orbit which will also allow for a lander ot make it to the surface and back again (though there are a lot of gotchas there, it's a whole other topic)."
+"Why can't Orion do what the Apollo CSM/LM could? Poor planning, vague mission goals and being forced into using specific 'off the shelf' hardware that wasn't really suited to the mission."
+"Orion has low DeltaV because it was originally built for the underpowered Ares 1, which was unable to loft a heavy high DeltaV service module for Orion."
+Why can't Orion do what the Apollo CSM/LM could?
+Apollo used lunar lander modules. The main ship did not land on the surface.
+"It's the same solution, except better, because it's not limited to just Orion. Other ships can dock with gateway and use landers to get to and from moon, without every ship needing its own landers."
+No shit. Apollo CSM/LM refers to the Command Service Module/Lunar Module. I'm well aware of what they are and what the components did.
+"And, no, the gateway orbit isn't better. It's the same thing with extra steps, cost, risk and complexity for no purpose but to accommodate a kneecapped spacecraft design. That's it. That's why were using the gateway station; Orion sucks and no one can figure out an upper stage that'll fix that."
+And what do we get for that? The option of using alternative landers that don't exist? Really? Apollo didn't need an alternative lander. They designed one that did exactly what the mission called for and iterated on that. It worked every time.
+"It is absolutely astonishing to me that we decided to go back to the moon, looked at the success of the Apollo program and decided 'nah, those guys had it all wrong. We're gonna use a bunch of leftover shuttle shit instead'."
+I wouldn't say it's Orion as much as SLS that's the problem.
+The SLS ICPS is crap and it's embarrassing that in the nearly two decades that EUS won't fly before 2028.
+It's only a gateway. No long term living. It's to allow crew to transfer from a orbital space craft to a luna lander space craft. Should make it easier as you are no longer transporting a lander from earth
+Should make it easier as you are no longer transporting a lander from earth
+"Well, yes, you are. You're just doing it via separate unmanned launches. A lot of them, for starship anyway, because the gateway orbit means your lander needs all sorts of delta-v and endurance on the surface you wouldn't if you only needed to get from and to LLO. It'll take something like 12-20 starship launches into LEO to get the starship lander fueled enough to make it to the moon, land, and then back to the gateway orbit. If any of those launches fail you'll probably loose all the propellent in the lander and have to start back from scratch (and delay the manned SLS launch as a consequence)."
+Artemis is a complete mess.
+"The point of the gateway is to simulate a multi-month trip to mars. They also want to produce fuel and food on the moon, so I assume they will probably use the gateway as a refuel station for spaceships going to mars."
+The point of the gateway is to simulate a multi-month trip to mars
+"No, it's not. It's sole purpose is as a transfer station, as SLS/Orion can't actually get to the lunar surface on its own."
+You would want a station in orbit to build and fuel larger spacecraft to go out further without the need to waste fuel on lunar landing/takeoffs to a ground base.
+"If the intention is using the moon as a gateway to Mars, then the only benefit the moon really provides to that end is material resources. Either for refueling a spacecraft for an onward journey, or for building spacecraft there in the first place. Either way, it requires industry on the moon's surface."
+"Gateway doesn't serve any practical purpose. Its only purpose is political: Gateway will have components from several countries, and by making Gateway multinational it's much harder for Congress and the WH to kill the program."
+Yes. The gateway station is a means of accessing the lunar base camp
+the goal of artemis is to build a base on the moon to be used as a stepping stone for mars.
+"That's kind of like saying the goal of going to college is to be used as a stepping stone to retirement. Sure, it can be that, but there a whole lot of details that are missing from the plan. It's so nebulous and far reaching that it's not really a plan or a program, it's an aspiration."
+"A better plan would have been 'within X years, land Y people on the surface of the moon, support them for Z days and return them safely'."
+"The longer term goals and milestones are best informed by your most recent success (or failures). Right now we're so far out from Apollo, and only recently capable of manned space flight after a long break, that we might as well consider our selves about in the middle of the Gemini program in terms of capability."
+I don’t understand how building a station on the moon would make traveling to Mars easier.
+"It won't directly, but it will allow field testing of spacecraft designs, the next generation of spacesuit designs, hab designs, studies of long term exposure to low gravity, building techniques in low gravity, etc. All very useful information and some of it will likely have applications on earth as well."
+Some long term possibilities that may come from it is establishing manufacturing capabilities on the moon. If we can generate fuel and manufacture spacecraft on the moon it will be substantially easier to launch intrasystem expeditions from there than from earth.
+Establishing a permanent moon base can potentially make traveling to Mars easier for several reasons:
+Resource Accessibility: The Moon can serve as a source of resources such as water ice. Water is crucial for life support and can be broken down into oxygen and hydrogen for fuel. Having a refueling station on the Moon reduces the need to carry all the necessary resources from Earth to Mars.
+Technology Testing: Building and maintaining a moon base allows for testing and refining technologies essential for long-duration space missions. This experience can improve the reliability and efficiency of systems needed for Mars exploration.
+"Launch Opportunities: The Moon offers a relatively lower gravity well compared to Earth, making it an advantageous location for assembling and launching spacecraft. This reduces the energy requirements and costs associated with reaching Mars."
+"Learning from Proximity: The proximity of the Moon to Earth enables more frequent missions, providing opportunities to learn and address challenges in real-time. This iterative process of exploration and problem-solving can contribute to safer and more successful Mars missions."
+"Human Adaptation: Establishing a permanent presence on the Moon allows astronauts to gain experience living and working in a space environment, helping them adapt to the challenges of extended space travel. This knowledge can be applied to Mars missions where astronauts will face even longer durations in space."
+"By addressing these factors, a permanent moon base can act as a stepping stone, facilitating the development of technologies and infrastructure necessary for more efficient and sustainable human exploration of Mars."
+People keep missing that very big point of the moon being used as a learning/testing tool for tech to get us to Mars and not simply a pitstop.
+It's a fuck of a lot easier to help people who are 250 thousand miles away versus 250 million.
+"It's similar situations that the astronauts will face at Mars, but closer (close enough to be safer without taking away what you can learn). Basically practice."
+Except that doesn't really make sense. The Moon doesn't get you closer to Mars. Going to Mars via the Moon is harder than just going to Mars from LEO.
+And the challenges of operating on the moon are pretty dissimilar from the challenges of operating on Mars. Mars is much closer to the Earth in terms of environmental conditions than it is to the Moon.
+The moon is a stepping stone to nowhere because stopping at the moon and then going elsewhere is just a waste of propellant. Even if you produce produce on the moon and lift it into a high lunar orbit.
+"If you have doubt about the math behind that, feel free to visit my older posts."
+"And landing on the moon costs more propellant than landing on Mars. So when you plan on building a propellant refinery, you do it on Mars. Not the moon."
+Pretty sure that’s not what they meant by stepping stone.
+It takes less fuel to get off the moon than it does the earth.
+"If fuel can be synthesized on the moon, which is just plausible science fiction right now, well now there is a cheaper space refinery that can feed a gas station parked wherever it needs to be."
+"And landing on the moon costs more propellant than landing on Mars. So when you plan on building a propellant refinery, you do it on Mars"
+It costs more propellant to land on the Moon because of the lack of atmosphere. That also makes it vastly cheaper and easier to launch from the Moon than Mars. As does the lower gravity. And the fuel is much closer to where you want it.
+"Aerobraking is useful to save delta-V but much more stressful on the vehicle. Being able to ignore air resistance and heat shielding entirely is a huge boon for refining fuel on the Moon (if it were possible, which we don't know)."
+"Plus we need the fuel for ships launched from Earth, which makes having the fuel on Mars rather inconvenient."
+pppfffttttt...... no one is launching a Mars mission from the moon
+"""stepping stone"" as in ""get competent with human spaceflight again"" - yes"
+This is not serious. Going to the Moon is a liability for Mars.
+There’s no value in sending humans to Mars. Robots are better suited to this task.
+What is the goal of Artemis?
+"Ostensibly, to maintain a permanent lunar presence, with a base, and work toward exploiting lunar resources."
+"As far as I’m aware, the end goal of Artemis is a water mining and fuel refinery operation on the moon so that any future missions will have a place to stop and refuel for easier travel to other parts of the solar system. We don’t know what these future missions will entail, but anything you do outside of our own planetary system will be made so much easier with a gas station on the moon."
+"According to NASA TV, yes."
+"Permanent colony on the moon, plus staging ground for missions to Mars ""and beyond""."
+"The little segment saying it plays every 3 hours, every day (I get to pick what plays in the lobby at my work, so I put on NASA TV regularly)"
+I'm not sure anyone really knows.
+"While they don't really know, the do know that it involves more than sending three guys in a tin can that didn't even have seats."
+"Also the people involved in the planning probably do have important goals, whether they share them yet or not."
+"And yeah, if we just wanted to put them on the moon, have them grab a few samples, and come back: we would probably do that with a robot."
+"No matter what the goals are, they are going to be more involved and complicated than what we did in the past, as we are seeking to iterate on the process, not duplicate it."
+"The problem is that space is boring, unless you have a reason to be there and something to do."
+"It is literally the boring thing imaginable - a void of nothing that you can't even walk out into, just look at it through a pane of glass."
+"Now we could make space exciting, but by itself it isn't unless you are an astronomer, and then you have telescopes to look at all the actual interesting stuff out there."
+"If I can say, you have it almost exactly opposite. The Apollo missions were entirely wistful in nature. There was no real reason to do them aside from proving that they could be done. It was a national form of showboating.  Now don't get me wrong, no person would ever say that the Apollo missions where not monumental or important. They truely achieved greatness well before they reasonably should have. But they weren't done with massive long term goals in mind."
+"However these new mission are just the opposite, we are undertaking them with a mindset not of showboating or wistfulness, but of obligation. We are obligated to push the boundaries, we are obligated to set up foot holds for future to utilize."
+"Although Apollo was monumental and a legendary first, this is us finally taking steps to not just dip in and out of space, but to try and establish something much more long term. If anything, last time was just testing the waters, now we are going to try and swim."
+"Going to the moon is also another ""muh prestige"" moment because, China. Their space program is really moving forward and the US has to show the world that it can still do that too."
+"A lot of the above argument is cloaked by other bloviation about science, future space travel, keeping industry afloat, blah, blah, etc., but much of it seems like season 2 / a re-boot of the US - USSR space race chest thumping (not that going to the moon is bad. It's f-ing awesome and I'm 100% behind it.)."
+"However, inconsistent funding and goals from Administration to Administration keeps a US moon program from really making much progress. The technology and engineering isn't a mystery, but constant support for NASA is elusive. This on again off again approach isn't good for a big effort like going to the moon."
+"Judging by the other 3 replies to your post, I think you've surmised the issue perfectly."
+"This, times a million."
+Apollo was a goal looking for hardware. Artemis is hardware looking for a goal.
+"More to it than that. First one back and has a base, gets to control energy on earth for the next 100 years. They want the helium three."
+"Funny, I am reading William Gibson sci-fi on vacation right now, and he was saying basically the same thing 40 years ago"
+It's a scientific leaning mission. A step for humanity to survive the end of earth in a few billion years. If interstellar travel someday proves to be possible.
+It also had funding and was actually ahead of the curve.
+"The federal government was also willing to take a risk financially and back the program full stop, unlike the modern state of NASA funding"
+And the budget is no longer 10% of GDP
+"Also, if we funded NASA at a similar level relative to the budget now as we did during the apollo program, we would have to quadruple its annual budget. They may be able to come up with more and better solutions more quickly if they had four times the financial resources."
+"FYI the current budget of NASA is about 80% of the average in the 1960s and just under half of the peak in 1966, adjusted for inflation."
+Not to mention Stanley Kubrick is a lot more dead now than he was 50 years ago
+Starship is a big risk in itself
+I don't know that In-flight refueling SpaceX Starship HLS plan seems pretty risky.
+"Truly the, ""some of you may die, but that's a sacrifice I'm willing to make"" meme"
+"Cost, too. The Apollo program, adjusted for inflation, cost in the neighborhood of $250 billion dollars. As expensive as Artemis is, the money spent has been mostly in bits and pieces, trying to modify existing hardware, rather than committing to the cost and accepting it."
+"It was a bold move, but it was a time when we made bold moves."
+The national atmosphere was much different too. People were proud of NASA and education.
+I think you're horribly wrong about the mountain of risk. Astronauts have been dying since the 60s.
+What risk are you talking about? Have you heard of the new moon plans? There's a lot of new different risk compared to the past.
+"The whole industry had to be created too, so the engineers could start from a blank sheet without Congress influencing and protecting jobs."
+And peaked at 5% the US federal budget
+It also had a bunch more funding
+Plus the moon landing was a massive Cold War flex. Doesn’t provide the same flex now
+"The article is better than the headline, but still missed a lot of fundamentals, including the biggest one:"
+Apollo cost $290 billion adjusted for inflation. The 3 failed landers they mentioned all cost less than $100 million.
+"Even if you assign 100% of the massively bloated SLS cost to Artemis, it still costs less than 1/3 Apollo"
+How can you argue that they missed that Pergrine was much cheaper than Apollo?
+They literally say that CLPS is being done with "pocket change."
+The 3 failed landers they mentioned all cost less than $100 million.
+"Payload cost, right? I don't think a Vulcan launch can be secured for under $100M. Unless ULA is giving out steep discounts for the first few flights."
+"They gave passing mention, but didn't even inflation adjust Apollo."
+"I guess yes, payload cost. They are indeed giving steep discounts on the first few launches though. I believe they charged less than $70m"
+I don't think a Vulcan launch can be secured for under $100M. Unless ULA is giving out steep discounts for the first few flights.
+"First launch(es) almost always gets steep discount, as they're much riskier. Hell, they can be almost free because for the rocket provider, that first launch is very much the proof that their rocket doesn't explode, and needed for them to actually get significant contracts. Nobody's gonna put a 50 million $ payload on top of an untested rocket."
+"And of course, if you're willing to go for such a risky launch, you're probably not going to invest huge amounts of money in making sure your payload is 99.999% guaranteed to succeed when there's like a 50% chance the rocket it flies blows up. So the payloads they attract are also by virtue likely to not be as high quality as the ones that fly on later launches. That's why it's also not particularly surprising to me that the payload encountered issues. Everyone spinning this as ""why can't we get to the moon we did this 50 years ago with much lower tech"" is just missing that this was very much a low budget project from the space sector point of view, so shit happens."
+Nobody's gonna put a 50 million $ payload on top of an untested rocket.
+"Also, Japan put the $200 million ALOS-3 on the maiden flight of the H3 rocket last year... which failed. (Having learned their lesson, the main payload on attempt #2 will be a 2.6-tonne metal bar, which presumably costs rather less than $200M.)"
+"Also, Japan put the $200 million ALOS-3 on the maiden flight of the H3 rocket last year... which failed."
+"I, really, hope they had good insurance for that. Although even the policy on that must've been bloody expensive even if they had it."
+"But yeah, a 2.6 tonne metal bar sounds more like a classic test mass."
+"Maybe that is the problem right there. My grandmother was absolutely livid that the cost of resurfacing her driveway cost more in 2015 than it did in 1985, she was totally happy to spend ""the same money""."
+What we really need is more policy makers that are not old enough to remember what it cost last time.
+Shouldnt technological advances make it cheaper to do?
+It is. But we aren’t just trying to send a tin can and 3 people to the moon this time.
+"It's not. The scope of what we are trying to do has dramatically increased. If we were just trying to land a small lander like previous missions we could do it relatively simply. Instead, we are trying to land massive amounts of payload to make way for permanent moon habitation."
+"Basically, the scope of the project has gone way up."
+"That's really huge - the article's real thrust is more about the difficulty of testing landing technology for 1/6th gravity, but this era isn't about ""2 guys are gonna walk around for a day and come home""."
+"And seriously, there really wasn't a compelling reason to go to the moon in the 60's - the primary benefit was geological understanding of the moon and its history, and training humans in geology did pay off late in the program. We had guys who knew what to look for. But we didn't get an actual geologist on a flight until the last mission - the reason we went had little to do with lunar science. Kennedy wanted to prove the American system could do huge things that the Soviets couldn't. He wanted to prove to the American people that we weren't ""behind"" and that we could lead. When he realized the cost, much of history shows he was ready to back out, extend the deadline, or event do it as a team with the Russians, but he didn't propose anything like that formally before his death, and the moon became the goal of a ""martyred president""."
+"But Kennedy's secondary reason was ""nothing will test and organize our abilities"", and that's the real legacy of Apollo. We gained decades of advancement in tech and engineering, in under ten years. Stuff that paid off in huge dividends."
+"The Apollo landers were what, 15 tons or so? And the whole thing was completely disposable. HLS with Starship is likely to exceed 100 tons and be reusable. Starship's first landing may nearly double the total cumulative soft landed on the moon."
+"The entire Saturn V weighed about 2,900t. The fuel load on SuperHeavy is 500t more than the entire mass of the Saturn V rocket. Then Starship is an additional 1,350t of mass. The scale of the rocket landing on the Moon is insane. Also like you said the payload could carry almost 5 Apollo landers. And it’s all designed to be reusable."
+"Because 50 years ago it was a matter of (American) national security and pride, and mostly engineers were leading the efforts, not businessman and accountants. There was less bureucracy and people could get involved without a lot of experience, since technology, planning and execution was developed almost from scratch."
+"Go to the Air&Space Museum in DC. Find any of the Apollo era craft. Look at the Swagelok gas fittings on them. Look at the rivets, the bolts, the valves, the soda can thickness of the metal sheets. It is amazing they were able to get there five times without leaving bodies behind on the lunar surface."
+"Quite frankly it’s astonishing that Apollo 1 and 13 were the only scratched missions of the program, the Apollo missions were otherworldly (litteraly) amounts of dangerous."
+Dumb question for some people on here with a lot of knowledge about the space program.
+"I have been to the Kennedy Space Center a few times, and when you see the size of the rockets from the Apollo program up close, you really start to appreciate how much fuel they were carrying etc. Its one of the most impressive things I have ever seen in my life... It really does make the hair on the back of your arms stand up.. It was an incredible time in history for engineering and science..."
+"So that being said, I'm just wondering why we have never used something like the space station as a ""launch pad"" for a lunar mission etc...?"
+"Why not build a vehicle and ship it up to the space station.. And then leave it docked there.. Then bring up fuel as needed with more reusable ""shuttle"" type vehicles..? In fact, why ever bring this lunar lander back to earth at all...? Why not just bring it back to the space station again."
+"Its seems like we spend so much time worrying about reentry, and fuel payloads etc, that the thing can never get off earth due to size/risk"
+"Maybe they should seperate these risks ? Have seperate vehicles for different functions, and use space as a rendezvous point ?"
+Just wondering why we dont do that ?
+Don’t want to spend the same money and safety is much more important.
+"It's not. They had more money, were less risk averse. Their misson was not tied to other projects."
+I got aggravated when I got here
+"…this was the Vulcan’s maiden flight, after all. But it wasn’t long before the mood shifted. Astrobotic, the company behind Peregrine, found the spacecraft was leaking propellant. And without sufficient fuel, the chances of landing softly on the moon rapidly fell to zero."
+They made it seem like the Vulcan rocket was leaking propellant. It was not. The Vulcan rocket was flawless.
+"United Launch Alliance (ULA) has declared 100-percent mission success for … its Vulcan-Centaur heavylifter... However (and through no fault of the rocket), …Astrobotic’s Peregrine lunar lander, …suffered a catastrophic propellant loss and will no longer achieve a soft-landing on the Moon"
+Also Astrobotic was quick to state that Vulcan didn't cause the leak.
+Yes. They praised the Vulcan rocket and said it had nothing to do with their issue with peregrine.
+I didn't realize there was a concern over it being more difficult. If I had to guess. I'd say that sentence doesn't even really make sense.
+Has some physical law changed in the past 50 years?
+If not. It's probably not more difficult. It's the same task. Just being performed differently.
+Has some physical law changed in the past 50 years?
+"No, but the size of the US space apparatus certainly has. The Apollo program employed over a quarter million people in various capacities, and cost $280 billion adjusted for inflation. It was treated like a war effort. And there just isn't the public support for that kind of expenditure and national mobilization. It's certainly more difficult, it's like trying to recreate last year's christmas dinner and finding you've now only got 2 fingers instead of 10."
+"Big difference is likely the technology itself. 50 years ago we flew on profoundly basic stuff. Certifying the new computers and materials and other tech is much more involved and hence expensive. Plus we know more about what to check test and inspect, and can't ignore those lessons learned. Plus safety and reliability standards also probably increased."
+I'm not sure I understand you correctly. I mean the thing they wanna do is far more complicated than what Apollo was going for. Yes both put a human on the moon but Artemis has a bigger overall scope and decide to go a different and more difficult route for various reasons.
+"Just for example, here is the rough mission plan for Artemis 3 which would land on the moon: <image>"
+Vs Apollo 11: <image>
+Why are they doing it? SmarterEveryDay has a great video which covers this partly.
+"There was a line from the character of Jack Schmitt during the last episode of HBOs ""from the Earth to the Moon"" which might be a direct quote, that goes something like: We should have kept going. We were just getting good at it (landing on the moon)"
+"This stuck with me. Once we stopped a lot of the know-how, memory and production started to degrade. Now Artemis is trying to re-invent the wheel, and nothing is off the shelf. Everything has to be created anew, and rigorously tested. That's going to take time and money."
+It seems insanely relevant.
+Watching “for all mankind” makes you think we need another space race to make the risk worth taking.
+It needs some sort of economical value so private companies would go there. Otherwise it's just governments trying to flex with a money pit.
+"It's pretty easy when you have a virtually unlimited budget, test pilots willing to throw away their lives, and 400,000 engineers working on the project."
+"It's unsurprisingly quite difficult when your budget is a shoe lace and an old can of beans, have to uphold an engineering standard for zero deaths, and Congressional meddling has changed your long term plans three times in the last decade."
+"Partly it's a question of spending, but largely it's a question of management and politics. The current Artemis program is really just a hodge-podge of mostly existing systems smashed together into something sorta kinda resembling a lunar landing program. Most of the spending has been on the ongoing money pits of SLS and Orion, which have each chewed through over $20 billion since they started development in the 2000s. If you look at the new stuff in isolation such as Starship-HLS and Blue Moon, those programs are incredibly inexpensive (under $3.5 billion for either) and making a ton of impressive progress fairly quickly."
+"The right thing to do would be to set aside a consistent budget allocation of somewhere in the realm of $1-5 billion a year for NASA to use how they see fit in the furtherance of beyond-LEO human spaceflight capabilities (maybe with specific carveouts for ongoing R&D vs. operations). But instead we get Congress insisting on making the choices, so we get SLS and Orion and then we get Trump's ""I really want a Moon landing"" fever which gets massaged into Artemis. There's only so much you can do to deal with that level of chaos and poor direction."
+"The good news is that the key breakthrough technologies are being developed. We're getting more and more reusable launch vehicles. We're getting development of orbital propellant depots (from both SpaceX and Blue Origin, and maybe others too later). We're getting development of lunar stations and lunar landers. I expect we may see some significant shakeups in all these things in the near future, but even so every year that passes it becomes easier and easier to put together a beyond-LEO human spaceflight program, and that's the most important thing that matters. That's also the biggest change in the state of things relative to the Apollo era, 5 years after Apollo ended it wasn't any easier to go to the Moon, but now it's always getting easier and cheaper to go to the Moon. Which also means that once we do it won't just be a quick flash in the pan series of missions for a few years, it'll be something we add to our ongoing capabilities for good."
+In my honest opinion Engineers now are just garbage including myself. I can't tell you how many modern Engineers can't even tell you how a toaster works. You got to keep in mind that back in the sixties Aerospace technology was at its infancy. We barely had computers. Engineers of that time literally made everything from scratch alot of the technology came out of thin air. In addition to that they worked with huge limitations. By today's standards the limitations would have rendered the task impossible. But somehow they managed to do it. I know people claim that it's a safety concern that NASA has more safety considerations but the honest truth is there's nothing safe about going to space. The reality is we did it 50 years ago because there was a work ethic and pride that we will never see again. Nasa will struggle and they'll delay the mission a million times. SMH.
+Peregrine only failed for an amateur mistake with their valves and no pressure relief device. Anyone with experience with pressure vessels would have corrected them in the design phase. They should have had a separate consultant review their safety systems and redundancies since they dont have the experience yet. I would have done it for free.
+"Apollo took so many risks, not to mention the Cold War and the race against the Soviets was considered a dire threat to the United States. It was a top priority for this country in multiple sectors. The collective gathering of talent across the country and pooling of resources made it possible. Now, we aren’t in a dire need to make it to the moon, let alone it be a priority in this day and age, and NASA simply won’t allow the risks that were taken during Apollo to be taken again. Failure is truly not an option. NASA cannot fuck this up."
+They don’t make them like they used to. Even brand new Boeing planes are defective.
+The astronauts went there in a glorified tin can that they could barely move around in and had zero comforts for a lot more (adjusted for inflation) than what the Artemis missions cost and are scoped to do.
+It's like comparing a handful of Polynesians taking a dugout canoe across the Pacific and the US Navy taking steam wheel warwhips to Japan during the Perry Expedition.
+Because there's no Space Race and there's no other incentive to ever go there
+"It’s amazing how hard it is to land humans on the moon with little political will, no Soviet Union, no Cold War, and a shoestring budget."
+The goal is also much more ambitious. The apollo hardware was made to only work for hours to days on the moon.
+It’s because we’re all just staring at our phones.
+Probably for the same reasons my 1986 truck always starts and is super reliable and my 2020 has constant problems. We can build anything simple anymore and modern technology is unreliable.
+"For starters, the scope of the artimis program is much larger. The engineering requirements to support it are significantly higher."
+Apollo missions were only a few days. The landed planeted a flag scooped up some rocks and left. All the supporting systems were an open loop. Water and o2 from tanks. Limited power from fuel cells All of it with shockingly slim margins
+"Artimis program involves a lunar orbiting space station that supports multiple landings, eventually leading to a permanent surface base."
+Combine that with a much more risk-averse culture in Nasa now vs. the 1960s its not hard to see how Artemis isn't progressing at the break neak pace of the early space program.
+"Its difficult because we got scammed with the SLS and 40 year old tech. Anyone bringing uo that it was a scam , was yelled down and told its a jobs program. Now we see that its going to be useless and we are going to end up going eith space X anyway. We could of been at least two years ahead. If we made the smart choice to begin with."
+The reason we are not on the moon now is the same reason we made it in 1969. Politics. The politics of the 60s let NASA dictate the tech. The politics of today dictate the tech like the Senate Launch System.
+"Acronyms, initialisms, abbreviations, contractions, and other phrases which expand to something larger, that I've seen in this thread:"
+"NOTE: Decronym for Reddit is no longer supported, and Decronym has moved to Lemmy; requests for support and new installations should be directed to the Contact address below."
+"ROFL, if NASA had the budget percentage that it has back in the late 60’s to the mid 70’s…it wouldn’t be a problem, NASA get absolutely sweet F&ck all compared the the military budget."
+"Just leak a document that the Chinese are planing on building a military base on the moon, maybe the United States Space Force can get the funding."
+You aren’t lying. Making it about National Security would get some guy named Tom on the moon by next Tuesday.
+"NASA doesn't have a mission statement, persay, but here is the first line of 'What is Artemis':"
+"""With Artemis missions, NASA will land the first woman and first person of color on the Moon..."""
+"That's basically the goal. Of course, they use international collaboration and robots to establish bases as stepping stones for deeper missions and support infrastructure to attain this. But this is essentially what Artemis is all about."
+"Now, is it a worthy cause? Is it for national security or international prestige? Is it to beat some other country to another lunar finish line?"
+It seems to me it's just semantics at this point. The true 'national urgency' as in 1969 just isn't there. Seems sort of a weak even though a longer-term program goal than Apollo.
+"Most of their reasons don't apply. They say there was testing back in the 60s, but no unmanned lunar modules landed on the Moon during the Apollo missions. Apollo 11 was the first (it needed a human to pilot, too much latency for remote)."
+The unpopular opinion is that the world is different and lacks both the attitude and will to achieve. All the technological advances can't close that gap.
+"I'm fine saying I don't care about the Moon. Mars won't happen, probably, and we will never reach other star systems for so many reasons. It's easy to say, ""oh yes we will."" Harder to overcome the real barriers."
+I’m just scared of moon dust in general. That thing will kill you and shred your lungs if space doesn’t kill you before that.
+"There are ways to deal with the moon dust, but yeah, the '60s design didn't do anything about it. For the astronauts who made a couple short visits for flag-raising events etc. it's no big deal, but a moonbase would require active management like HEPA filters, vacuum cleaning, electrostatic management, and space suits that dock externally instead of tramping in and out of an airlock entire. Etc..."
+More risks taken and accepted back then than now and that’s not a bad thing. Just that delays due to what feels like lack of oversight is frustrating. Hopefully in the next decades we wouldn’t be still saying 60 years ago …..
+Apollo was a military project.  Artemis is about putting chosen intersectional groups on the moon.  One being focused on results and the other on feelings.
+"Down vote me but the first line is “With Artemis missions, NASA will land the first woman and first person of color on the Moon, using innovative technologies to explore more of the lunar surface than ever before.”  The mission is very different."
+There's a reason they used test pilots and military men to crew the Apollo missions it was always a huge risk. So many part failures and glitches and just plain bad luck on every mission it often came down to the skillset and experience of the crew.
+Apollo 11 almost ran out of fuel for the lander decent because the original site threw them an unexpected curveball and had to be changed mid decent. A lesser pilot couldn't have pulled it off but Armstrong could draw on his experience gained from testing prototypes like the x15.
+This time around they're sending scientist to the moon which means they have to be more careful.
+"No one takes risks anymore and the lack of risk results in stunted growth. No one individual, group, or people become stronger (or happy) by seeking the status quo and content. This is stagnation. NASA is stagnation."
+"The real question is how the hell do you even consider enjoying your time on the moon, when all your thinking about is; are we going to make it off of this giant crater ball??"
+"because 50 years ago, there was a space race that was also an race between ideolgies of the west and soviet bloc... being number 1 is a must no matter the cost... the americans have to have something to beat the prestige that sputnik, laika, yuri gagarin, first woman in space, first man made object to reach the moon, first moon soil returned to earth, first ballistic missle, first interplanetary probe to mars & venus, etc. gave to the ussr..."
+"The only project they should be working on is building a huge radiotelescope on lunar farside in one of the craters, and in a few years we'll have the robots that can do it with very little human guidance and no need for us to be there in person."
+"The only project they should be working on is building a huge radiotelescope on lunar farside in one of the craters,"
+"Why? Surely, for the same money, a much bigger radio telescope could be built in orbit where you don't have to fight gravity."
+"For that matter, without all the constraints and overhead that launching all that material into orbit, an even bigger radio telescope could be built right here on Earth."
