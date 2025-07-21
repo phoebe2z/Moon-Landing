@@ -146,10 +146,3 @@ This project illustrates how artificial intelligence is not just a predictive to
 This project is open-source under the MIT License. See `LICENSE` for details.
 
 ---
-
-## 👨‍💻 Authors
-
-Developed by **[Your Name / Team Name]**, 2025  
-For questions or collaborations, feel free to open an issue or contact us.
-
----
