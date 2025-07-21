@@ -9,7 +9,6 @@ This open-source project investigates the authenticity of the Apollo 11 Moon lan
 ## 📘 Table of Contents
 
 - [🔍 Project Overview](#-project-overview)
-- [📁 File Structure](#-file-structure)
 - [📊 Key Features](#-key-features)
 - [📦 Installation](#-installation)
 - [🚀 How to Run the Streamlit App](#-how-to-run-the-streamlit-app)
@@ -19,7 +18,6 @@ This open-source project investigates the authenticity of the Apollo 11 Moon lan
 - [📌 Conclusion](#-conclusion)
 - [🧰 Technologies Used](#-technologies-used)
 - [📜 License](#-license)
-- [👨‍💻 Authors](#-authors)
 
 ---
 
@@ -31,27 +29,6 @@ This project takes a scientific and technical approach to evaluating whether the
 - 🎥 Videos using deepfake and anomaly detection  
 - 📈 Public opinion through NLP and time series trends  
 - 📊 Statistical testing to evaluate conspiracy claims
-
----
-
-## 📁 File Structure
-
-```
-Moon-Landing/
-├── Moon Landing Images and Forum Reviews/   # Images (real/fake) + forum comment data
-│   ├── real/                                # NASA Apollo images
-│   ├── fake/                                # Fake/movie/AI-generated images
-│   └── reviews.csv                          # Forum and social media comments
-├── moon_edge_stats.csv                      # Edge detection image metrics
-├── moon_image_grayscale_stats.csv           # Brightness/grayscale metrics
-├── image analysis.ipynb                     # Image feature extraction + ML
-├── Moon Landing.ipynb                       # NLP + Time series + classification
-├── VideoDetection.ipynb                     # Video forgery detection
-├── statistical_testing.ipynb                # Hypothesis testing (e.g. shadows, flags)
-├── App.py                                   # Streamlit app (interactive dashboard)
-├── requirements.txt                         # Python dependencies
-└── README.md                                # This file
-```
 
 ---
 
