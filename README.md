@@ -50,7 +50,7 @@ This project takes a scientific and technical approach to evaluating whether the
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/Moon-Landing.git
+git clone https://github.com/phoebe2z/Moon-Landing.git
 cd Moon-Landing
 ```
 
