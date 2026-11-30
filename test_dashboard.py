@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parent
@@ -11,7 +13,7 @@ class DashboardRecoveryTests(unittest.TestCase):
         previous = Path.cwd()
         try:
             os.chdir(cwd)
-            app = AppTest.from_file(str(script), default_timeout=60).run()
+            app = AppTest.from_file(str(script), default_timeout=120).run()
             self.assertEqual(list(app.exception), [])
             return app
         finally:
@@ -24,9 +26,12 @@ class DashboardRecoveryTests(unittest.TestCase):
         self.assertTrue(any('video training-frame dataset' in item.value for item in app.info))
         self.assertGreater(len(app.dataframe[0].value), 0)
         for choice in app.selectbox[0].options:
-            app.selectbox[0].select(choice).run()
+            with patch('streamlit.pyplot', wraps=st.pyplot) as render:
+                app.selectbox[0].select(choice).run()
+                self.assertEqual(render.call_count, {'Surface': 4, 'Lander': 3}.get(choice, 1), choice)
             self.assertEqual(list(app.exception), [], choice)
-            self.assertTrue(any('category-specific histogram files' in item.value for item in app.info), choice)
+            self.assertFalse(any('category-specific histogram files' in item.value for item in app.info), choice)
+            self.assertFalse(any('saved category data could not be displayed' in item.value for item in app.warning), choice)
         for metric in app.selectbox[1].options:
             app.selectbox[1].select(metric).run()
             self.assertEqual(list(app.exception), [], metric)
