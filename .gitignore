@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+original/
+patch-check/
+repository-tree.json
+*.log

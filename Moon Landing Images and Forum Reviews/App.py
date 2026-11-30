@@ -2,12 +2,48 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import os
+from pathlib import Path
 import cv2
 from scipy.stats import entropy
-from tensorflow.keras.models import load_model
 import matplotlib.pyplot as plt
 import tempfile
 import plotly.graph_objects as go
+
+
+APP_DIR = Path(__file__).resolve().parent
+REPO_DIR = APP_DIR.parent
+
+def asset_path(relative):
+    """Resolve assets from the script/repository, independently of launch cwd."""
+    for base in (APP_DIR, REPO_DIR):
+        candidate = base / relative
+        if candidate.is_file() or candidate.is_dir():
+            return candidate
+    return APP_DIR / relative
+
+def load_histogram(relative, **kwargs):
+    return np.load(asset_path(relative), **kwargs)
+
+def show_collection_sample(preferred, fallback, caption):
+    path = asset_path(preferred)
+    if not path.is_file():
+        path = asset_path(fallback)
+    if path.is_file():
+        st.image(str(path), caption=caption, use_container_width=True)
+    else:
+        st.info(f"Sample image is not included: {preferred}")
+
+@st.cache_data
+def read_repository_stats():
+    path = asset_path("moon_edge_stats.csv")
+    if not path.is_file():
+        return pd.DataFrame()
+    return pd.read_csv(path)
+
+@st.cache_resource
+def load_video_model(path):
+    from tensorflow.keras.models import load_model
+    return load_model(path, compile=False)
 
 
 st.set_page_config(page_title="Moon Landing Conspiracy", layout="wide")
@@ -79,9 +115,9 @@ with tabs[1]:
 
     col1, col2 = st.columns(2)
     with col1:
-        st.image("images/real_sample.jpg", caption="Real Image (Grayscale)", use_container_width=True)
+        show_collection_sample("images/real_sample.jpg", "images/raw/test/real/13.jpg", "Real sample from the repository")
     with col2:
-        st.image("images/fake_sample.png", caption="Fake Image (Grayscale)", use_container_width=True)
+        show_collection_sample("images/fake_sample.png", "images/raw/test/fake/01.png", "Fake sample from the repository")
 
 # ---- Tab 3: Image Analysis ----
 with tabs[2]:
@@ -90,8 +126,8 @@ with tabs[2]:
     # Simulated histogram plotting functions per category (replace with real data)
     def show_shadow_histogram():
         st.header("🌗 Shadow Angle Distribution")
-        real_angles = np.load("histogram_data/real_shadow_angles.npy")
-        fake_angles = np.load("histogram_data/fake_shadow_angles.npy")
+        real_angles = load_histogram("histogram_data/real_shadow_angles.npy")
+        fake_angles = load_histogram("histogram_data/fake_shadow_angles.npy")
 
         fig, ax = plt.subplots(figsize=(7, 4))
         angle_min = min(min(real_angles), min(fake_angles))
@@ -108,8 +144,8 @@ with tabs[2]:
     def show_flag_histogram():
         st.subheader("Flag Contour Complexity")
         # Run analysis
-        real_complexities = np.load("histogram_data/real_flag_complexity.npy")
-        fake_complexities = np.load("histogram_data/fake_flag_complexity.npy")
+        real_complexities = load_histogram("histogram_data/real_flag_complexity.npy")
+        fake_complexities = load_histogram("histogram_data/fake_flag_complexity.npy")
         
         # Plotting the results
         fig, ax = plt.subplots(figsize=(7, 4))
@@ -127,8 +163,8 @@ with tabs[2]:
     def show_astronaut_histogram():
         st.subheader("Astronaut Contour Complexity")
         # Run analysis
-        real_complexities = np.load("histogram_data/real_astronaut_complexity.npy")
-        fake_complexities = np.load("histogram_data/fake_astronaut_complexity.npy")
+        real_complexities = load_histogram("histogram_data/real_astronaut_complexity.npy")
+        fake_complexities = load_histogram("histogram_data/fake_astronaut_complexity.npy")
         
         # Plotting the results
         fig, ax = plt.subplots(figsize=(7, 4))
@@ -146,8 +182,8 @@ with tabs[2]:
     def show_horizon_histogram():
         st.subheader("Horizon Line Angles")
         # Run analysis for real and fake sets
-        real_angles = np.load("histogram_data/real_horizon_angles.npy")
-        fake_angles = np.load("histogram_data/fake_horizon_angles.npy")
+        real_angles = load_histogram("histogram_data/real_horizon_angles.npy")
+        fake_angles = load_histogram("histogram_data/fake_horizon_angles.npy")
         
         # Plot histograms
         fig, ax = plt.subplots(figsize=(7, 4))
@@ -166,8 +202,8 @@ with tabs[2]:
         properties = ['contrast', 'homogeneity', 'energy', 'correlation']
         
         # Extract features
-        real_features = np.load("histogram_data/real_surface_features.npy", allow_pickle=True).item()
-        fake_features = np.load("histogram_data/fake_surface_features.npy", allow_pickle=True).item()
+        real_features = load_histogram("histogram_data/real_surface_features.npy", allow_pickle=True).item()
+        fake_features = load_histogram("histogram_data/fake_surface_features.npy", allow_pickle=True).item()
         
         # Plot histograms
         for prop in properties:
@@ -187,8 +223,8 @@ with tabs[2]:
     def show_lander_histogram():
         st.subheader("🛰️ Lander Contour Features")
         # Collect features
-        real_features = np.load("histogram_data/real_lander_features.npy", allow_pickle=True).item()
-        fake_features = np.load("histogram_data/fake_lander_features.npy", allow_pickle=True).item()
+        real_features = load_histogram("histogram_data/real_lander_features.npy", allow_pickle=True).item()
+        fake_features = load_histogram("histogram_data/fake_lander_features.npy", allow_pickle=True).item()
         
         # Plot histogram comparison
         for metric in ['num_contours', 'max_area', 'avg_perimeter']:
@@ -217,7 +253,40 @@ with tabs[2]:
     # Streamlit UI
     st.title("AI-Based Moon Landing Image Analysis")
     choice = st.selectbox("Choose a category for analysis:", list(analysis_map.keys()))
-    analysis_map[choice]()
+    required_histograms = {
+        "Shadow": ["real_shadow_angles.npy", "fake_shadow_angles.npy"],
+        "Flag": ["real_flag_complexity.npy", "fake_flag_complexity.npy"],
+        "Astronaut": ["real_astronaut_complexity.npy", "fake_astronaut_complexity.npy"],
+        "Horizon": ["real_horizon_angles.npy", "fake_horizon_angles.npy"],
+        "Surface": ["real_surface_features.npy", "fake_surface_features.npy"],
+        "Lander": ["real_lander_features.npy", "fake_lander_features.npy"],
+    }
+    missing_histograms = [name for name in required_histograms[choice]
+                          if not asset_path(f"histogram_data/{name}").is_file()]
+    category_available = not missing_histograms
+    if category_available:
+        try:
+            analysis_map[choice]()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            category_available = False
+            st.warning(f"The saved category data could not be displayed: {exc}")
+    else:
+        st.info("The category-specific histogram files were not included in the repository. "
+                "This panel is unavailable until the original files are restored.")
+        st.caption("Missing: " + ", ".join(missing_histograms))
+
+    stats = read_repository_stats()
+    if not stats.empty:
+        st.subheader("Available repository measurements")
+        st.caption("These CSV measurements are separate from the missing category histograms.")
+        metric = st.selectbox("Measurement", ["mean_brightness", "std_contrast", "edge_pixel_count"])
+        fig = go.Figure()
+        for label, group in stats.groupby("label"):
+            fig.add_trace(go.Histogram(x=group[metric], name=str(label), opacity=0.65))
+        fig.update_layout(barmode="overlay", xaxis_title=metric, yaxis_title="Image count")
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(stats)
+
     
     # Explanation
     explanations = {
@@ -291,12 +360,15 @@ with tabs[2]:
     - Real images show a more compact distribution, indicating more consistent shape complexity."""
     
     
-    st.markdown(f"*Conclusion*: {explanations[choice]}")
+    if category_available:
+        st.markdown(f"*Conclusion*: {explanations[choice]}")
 
 
 # ---- Tab 3: Video Detection ----
 with tabs[3]:
     st.header("AI Verification for Video Content 🤖")
+    st.caption("The development results below are recorded project results, not recalculated metrics. "
+               "Live prediction requires the original video model, which is not in this repository.")
     st.write("""
     With the advancement in synthetic media generation, authenticating video content using AI has become increasingly critical.
     This section showcases three stages of model development: starting from a minimal dataset, using a pre-trained model, and training a CNN on a custom dataset.
@@ -582,21 +654,27 @@ This strategy significantly outperformed basic methods with validation accuracy 
             return data
 
     
-        real_data = process_folder("train_dataset/train/real", "Real")
-        fake_data = process_folder("train_dataset/train/fake", "Fake")
-        df = pd.DataFrame(real_data + fake_data)
+        real_folder = asset_path("train_dataset/train/real")
+        fake_folder = asset_path("train_dataset/train/fake")
+        if real_folder.is_dir() and fake_folder.is_dir():
+            real_data = process_folder(real_folder, "Real")
+            fake_data = process_folder(fake_folder, "Fake")
+            df = pd.DataFrame(real_data + fake_data)
+            if df.empty:
+                st.info("No readable frames found in the video training folders.")
+            else:
+                st.write("### Visual Attribute Table")
+                st.dataframe(pd.concat([df.head(10), df.tail(10)]))
+                import seaborn as sns
+                for attr in ["Brightness", "Edge Density", "Noise Variance", "Color Entropy"]:
+                    fig, ax = plt.subplots()
+                    sns.boxplot(x="Label", y=attr, data=df, ax=ax)
+                    st.pyplot(fig)
+                    plt.close(fig)
+        else:
+            st.info("The video training-frame dataset is not included in this repository. "
+                    "The feature table is unavailable; image-classification samples are not a substitute.")
 
-        st.write("### Visual Attribute Table")
-        st.dataframe(pd.concat([df.head(10), df.tail(10)]))
-        import seaborn as sns
-        import matplotlib.pyplot as plt
-
-        st.write("### Attribute Distributions by Class")
-        for attr in ["Brightness", "Edge Density", "Noise Variance", "Color Entropy"]:
-            fig, ax = plt.subplots()
-            sns.boxplot(x="Label", y=attr, data=df, ax=ax)
-            st.pyplot(fig)
-            
     # Code
     with st.expander("Code"):
         st.markdown("""
@@ -742,47 +820,55 @@ Epoch 10/10 - accuracy: 0.9421 - val_accuracy: 0.9661
         moon_video_detector_model.h5
         """)
 
-    # Upload video
-    video_file = st.file_uploader("Upload a video", type=["mp4"])
-    if video_file:
-        tfile = tempfile.NamedTemporaryFile(delete=False)
-        tfile.write(video_file.read())
-        video_path = tfile.name
-
-        # Load pre-trained model
-        model = load_model("moon_video_detector_model.h5")
-
-        def extract_frames(video_path, max_frames=50):
-            cap = cv2.VideoCapture(video_path)
+    model_path = asset_path("moon_video_detector_model.h5")
+    if not model_path.is_file():
+        st.info("Live video prediction is unavailable: moon_video_detector_model.h5 "
+                "was not included in the repository. Restore the original video model to enable it.")
+    video_file = st.file_uploader("Upload a video", type=["mp4"], disabled=not model_path.is_file())
+    if video_file and model_path.is_file():
+        video_path = None
+        try:
+            model = load_video_model(str(model_path))
+            # Close the file before OpenCV reads it (required on Windows).
+            with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tfile:
+                tfile.write(video_file.getvalue())
+                video_path = Path(tfile.name)
+            cap = cv2.VideoCapture(str(video_path))
             frames = []
-            count = 0
-            while cap.isOpened() and count < max_frames:
-                ret, frame = cap.read()
-                if not ret:
-                    break
-                frame = cv2.resize(frame, (224, 224)) / 255.0
-                frames.append(frame)
-                count += 1
-            cap.release()
-            return np.array(frames)
-
-        st.write("🔄 Extracting frames and running model...")
-        frames = extract_frames(video_path)
-        predictions = model.predict(frames)
-        confidence = float(np.mean(predictions))
-        label = "Real" if confidence > 0.5 else "Fake"
-
-        # Display results
-        st.success(f"Prediction: **{label}**")
-        st.write(f"Confidence: `{confidence:.2f}`")
-
-        # Plot
-        fig = go.Figure(data=[
-            go.Bar(x=["Fake", "Real"], y=[1 - confidence, confidence],
-                   marker_color=["red", "green"])
-        ])
-        fig.update_layout(title="Prediction Confidence", yaxis_title="Probability", xaxis_tickangle=-90)
-        st.plotly_chart(fig, use_container_width=True)
+            try:
+                if not cap.isOpened():
+                    raise ValueError("The uploaded video could not be opened.")
+                while len(frames) < 50:
+                    ret, frame = cap.read()
+                    if not ret:
+                        break
+                    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                    frames.append(cv2.resize(frame, (224, 224)).astype("float32") / 255.0)
+            finally:
+                cap.release()
+            if not frames:
+                raise ValueError("The video contains no decodable frames.")
+            st.write("Extracting frames and running model...")
+            predictions = np.asarray(model.predict(np.asarray(frames), verbose=0))
+            if predictions.shape not in ((len(frames), 1), (len(frames),)):
+                raise ValueError("The video model must return one sigmoid score per frame.")
+            confidence = float(np.mean(predictions))
+            if not np.isfinite(confidence) or not 0 <= confidence <= 1:
+                raise ValueError("The model did not return valid probability scores.")
+            label = "Real" if confidence > 0.5 else "Fake"
+            st.success(f"Prediction: **{label}**")
+            st.caption("Experimental dataset classifier output, not proof of historical authenticity.")
+            fig = go.Figure(data=[go.Bar(x=["Fake", "Real"], y=[1-confidence, confidence])])
+            fig.update_layout(title="Mean model scores across sampled frames", yaxis_title="Model score")
+            st.plotly_chart(fig, use_container_width=True)
+        except ImportError:
+            st.warning("Video inference requires the optional TensorFlow dependencies. "
+                       "Install requirements-video.txt to enable it.")
+        except Exception as exc:
+            st.error(f"Video prediction could not be completed: {exc}")
+        finally:
+            if video_path is not None:
+                video_path.unlink(missing_ok=True)
 
 # ---- Tab 5: Statistical Testing ----
 #with tabs[5]:
@@ -795,6 +881,8 @@ Epoch 10/10 - accuracy: 0.9421 - val_accuracy: 0.9661
 # ---- Tab 6: Conclusion ----
 with tabs[4]:
     st.header("🚀 Conclusion: AI & the Moon Landing")
+    st.caption("Original project summary. Missing category data and model artifacts have not been "
+               "recreated or revalidated by this repair.")
 
     st.image("https://www.nasa.gov/wp-content/uploads/2023/03/gpn-2001-000014.jpg", 
              caption="Small step, Big Impact", use_container_width=True)

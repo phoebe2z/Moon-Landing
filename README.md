@@ -57,7 +57,7 @@ cd Moon-Landing
 ### 2. Install required dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ---
@@ -67,7 +67,7 @@ pip install -r requirements.txt
 To launch the interactive dashboard for image, text, and video analysis:
 
 ```bash
-streamlit run App.py
+python -m streamlit run streamlit_app.py
 ```
 
 The dashboard includes:
@@ -146,3 +146,33 @@ This project illustrates how artificial intelligence is not just a predictive to
 This project is open-source under the MIT License. See `LICENSE` for details.
 
 ---
+
+
+## Local recovery notes (2026-11-30)
+
+The recovered app starts from the repository root with `python -m streamlit run streamlit_app.py`.
+The original entry point remains `Moon Landing Images and Forum Reviews/App.py`; all local resources now resolve relative to that script and the repository, not the current working directory.
+
+This repair directory is a **minimal runtime snapshot**, not a complete Git clone. It includes the original app, two existing repository sample images, CSV measurements, and the two source notebooks used to inspect image/video behavior. No remote repository has been changed. A patch is provided separately for applying the source changes to a complete checkout.
+
+### What is available
+
+- The five original presentation tabs.
+- Collection examples using real files already tracked by the upstream repository.
+- Interactive distributions of the original CSV measurements (brightness, contrast and edge count).
+- The original recorded research narrative, explicitly distinguished from live computation.
+
+### Artifacts still needed for the original functionality
+
+- `histogram_data/*.npy`: the category-specific arrays are not tracked upstream. The CSV histograms are separately labeled; they do not replace those category analyses.
+- `train_dataset/train/real` and `train_dataset/train/fake`: the video training frames are absent. The repository's image-classification dataset is not silently substituted.
+- `moon_video_detector_model.h5`: the live video model is absent. `MoonLanding_classifier.h5` is a different artifact and must not be renamed to stand in for it.
+- Restoring the real video model also requires `python -m pip install -r requirements-video.txt`. TensorFlow is optional for the dashboard itself.
+
+For Streamlit Community Cloud, use `streamlit_app.py` as the main file and the repository-root `requirements.txt`. Use a supported Python version; this repair is tested on Python 3.12. This does not repair an existing cloud deployment until the files are applied to its repository and redeployed.
+
+Recorded notebook/model results have not been independently revalidated. An experimental classifier's output does not prove historical authenticity.
+
+### Validation
+
+`python -m unittest test_dashboard.py -v` passed both regression tests: all six analysis categories, all three CSV metrics, and launches from different working directories. Browser verification confirmed the live CSV histogram and table. Live video inference is not tested because its original model is absent.
