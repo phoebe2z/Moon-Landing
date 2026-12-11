@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import os
 from pathlib import Path
+import sys
 import cv2
 from scipy.stats import entropy
 import matplotlib.pyplot as plt
@@ -12,6 +13,8 @@ import plotly.graph_objects as go
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
+sys.path.insert(0, str(REPO_DIR))
+from video_inference import extract_video_frames, predict_frames
 
 def asset_path(relative):
     """Resolve assets from the script/repository, independently of launch cwd."""
@@ -323,7 +326,7 @@ with tabs[2]:
 with tabs[3]:
     st.header("AI Verification for Video Content 🤖")
     st.caption("The development results below are recorded project results, not recalculated metrics. "
-               "Live prediction requires the original video model, which is not in this repository.")
+               "The original video model has been restored for the live demo below.")
     st.write("""
     With the advancement in synthetic media generation, authenticating video content using AI has become increasingly critical.
     This section showcases three stages of model development: starting from a minimal dataset, using a pre-trained model, and training a CNN on a custom dataset.
@@ -404,7 +407,7 @@ with tabs[3]:
     # Predict
     prediction = model.predict([new_feat])
     print("Prediction:", prediction)
-    print("Prediction:", "Fake" if prediction[0] == 1 else "Real")
+    print("Prediction:", "Real" if prediction[0] == 1 else "Fake")
     print("Trained on 1 real and 1 fake video — results are not reliable.")
     ```
         """)
@@ -542,7 +545,7 @@ The steps involved include:
 5. **Training**: Model is trained for 10 epochs, showing significant improvement in accuracy and generalization.
 6. **Output**: The trained model (`moon_video_detector_model.h5`) is saved for real-time inference later.
 
-This strategy significantly outperformed basic methods with validation accuracy above 96%.
+The original training log below recorded validation accuracy above 96%. The recovered validation frames overlap the training set, so this is not an independent generalization result.
     """)
         st.markdown("### 📋 Visual Attribute Tendency Table")
     
@@ -609,26 +612,29 @@ This strategy significantly outperformed basic methods with validation accuracy 
             return data
 
     
-        real_folder = asset_path("train_dataset/train/real")
-        fake_folder = asset_path("train_dataset/train/fake")
-        if real_folder.is_dir() and fake_folder.is_dir():
-            real_data = process_folder(real_folder, "Real")
-            fake_data = process_folder(fake_folder, "Fake")
-            df = pd.DataFrame(real_data + fake_data)
-            if df.empty:
-                st.info("No readable frames found in the video training folders.")
-            else:
-                st.write("### Visual Attribute Table")
-                st.dataframe(pd.concat([df.head(10), df.tail(10)]))
-                import seaborn as sns
-                for attr in ["Brightness", "Edge Density", "Noise Variance", "Color Entropy"]:
-                    fig, ax = plt.subplots()
-                    sns.boxplot(x="Label", y=attr, data=df, ax=ax)
-                    st.pyplot(fig)
-                    plt.close(fig)
+        @st.cache_data
+        def read_video_features(path, modified):
+            return pd.read_csv(path)
+
+        feature_path = asset_path("video_frame_features.csv")
+        if feature_path.is_file():
+            all_features = read_video_features(str(feature_path), feature_path.stat().st_mtime_ns)
+            split = st.selectbox("Video frame dataset split", ["train", "val"])
+            df = all_features.loc[all_features["Split"] == split]
+            counts = df.groupby("Label").size()
+            st.caption("Original video-frame dataset: " + " · ".join(f"{label}: {count} frames" for label, count in counts.items()))
+            st.caption("Measurements were computed from the supplied train_dataset.zip; the app does not retrain the model.")
+            st.warning("All 383 validation frames are byte-identical to frames also present in the training split. The recorded validation accuracy is not an independent held-out evaluation.")
+            st.dataframe(df.drop(columns=["SHA256"]))
+            st.download_button("Download frame measurements", df.to_csv(index=False), "video-frame-measurements.csv", "text/csv")
+            import seaborn as sns
+            for attr in ["Brightness", "Edge Density", "Noise Variance", "Color Entropy"]:
+                fig, ax = plt.subplots()
+                sns.boxplot(x="Label", y=attr, data=df, ax=ax)
+                st.pyplot(fig)
+                plt.close(fig)
         else:
-            st.info("The video training-frame dataset is not included in this repository. "
-                    "The feature table is unavailable; image-classification samples are not a substitute.")
+            st.info("Restore video_frame_features.csv to display the original video-frame measurements.")
 
     # Code
     with st.expander("Code"):
@@ -766,7 +772,7 @@ Epoch 10/10 - accuracy: 0.9421 - val_accuracy: 0.9661
         """)
         st.info("Improvement Tip: Increase fake data samples and experiment with additional visual features or balanced class weights.")
 
-    st.info("This model leverages MobileNetV2 with transfer learning on a self-curated dataset. It uses data augmentation and class balancing, achieving up to 96% validation accuracy.")
+    st.info("The restored model uses MobileNetV2 transfer learning. The approximately 96% validation accuracy in the original log is a historical result on overlapping data, not a new independent evaluation.")
 
     # --- Demo Section ---
     st.subheader("📹 Live Video Prediction Demo")
@@ -777,53 +783,37 @@ Epoch 10/10 - accuracy: 0.9421 - val_accuracy: 0.9661
 
     model_path = asset_path("moon_video_detector_model.h5")
     if not model_path.is_file():
-        st.info("Live video prediction is unavailable: moon_video_detector_model.h5 "
-                "was not included in the repository. Restore the original video model to enable it.")
-    video_file = st.file_uploader("Upload a video", type=["mp4"], disabled=not model_path.is_file())
+        st.info("Restore moon_video_detector_model.h5 to enable video prediction.")
+    st.caption("Training labels: Fake = 0, Real = 1. Input: RGB, 224 × 224, scaled to [0, 1], matching the original training code.")
+    video_file = st.file_uploader("Upload a video (MP4, up to 50 MB)", type=["mp4"], disabled=not model_path.is_file())
     if video_file and model_path.is_file():
-        video_path = None
-        try:
-            model = load_video_model(str(model_path))
-            # Close the file before OpenCV reads it (required on Windows).
-            with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tfile:
-                tfile.write(video_file.getvalue())
-                video_path = Path(tfile.name)
-            cap = cv2.VideoCapture(str(video_path))
-            frames = []
+        if video_file.size > 50 * 1024 * 1024:
+            st.error("Please upload a video smaller than 50 MB.")
+        elif st.button("Analyze video", type="primary"):
+            video_path = None
             try:
-                if not cap.isOpened():
-                    raise ValueError("The uploaded video could not be opened.")
-                while len(frames) < 50:
-                    ret, frame = cap.read()
-                    if not ret:
-                        break
-                    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                    frames.append(cv2.resize(frame, (224, 224)).astype("float32") / 255.0)
+                with st.spinner("Sampling frames and running the original model..."):
+                    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tfile:
+                        tfile.write(video_file.getvalue())
+                        video_path = Path(tfile.name)
+                    frames, sampling = extract_video_frames(video_path)
+                    model = load_video_model(str(model_path))
+                    scores, real_score = predict_frames(model, frames)
+                label = "Real" if real_score > 0.5 else "Fake"
+                st.success(f"Model prediction: **{label}**")
+                st.caption(f"{len(frames)} frames analyzed. {sampling}. Mean Real-class score: {real_score:.3f}.")
+                st.caption("Experimental frame classifier output; scores are not calibrated certainty and cannot establish historical authenticity.")
+                fig = go.Figure(data=[go.Bar(x=["Fake", "Real"], y=[1-real_score, real_score])])
+                fig.update_layout(title="Mean model scores across sampled frames", yaxis_title="Model score", yaxis_range=[0, 1])
+                st.plotly_chart(fig, use_container_width=True)
+                st.dataframe(pd.DataFrame({"Sample": np.arange(1, len(scores)+1), "Real-class score": scores}))
+            except ImportError:
+                st.error("TensorFlow is unavailable. Install the updated requirements.txt and restart the app.")
+            except Exception as exc:
+                st.error(f"Video prediction could not be completed: {exc}")
             finally:
-                cap.release()
-            if not frames:
-                raise ValueError("The video contains no decodable frames.")
-            st.write("Extracting frames and running model...")
-            predictions = np.asarray(model.predict(np.asarray(frames), verbose=0))
-            if predictions.shape not in ((len(frames), 1), (len(frames),)):
-                raise ValueError("The video model must return one sigmoid score per frame.")
-            confidence = float(np.mean(predictions))
-            if not np.isfinite(confidence) or not 0 <= confidence <= 1:
-                raise ValueError("The model did not return valid probability scores.")
-            label = "Real" if confidence > 0.5 else "Fake"
-            st.success(f"Prediction: **{label}**")
-            st.caption("Experimental dataset classifier output, not proof of historical authenticity.")
-            fig = go.Figure(data=[go.Bar(x=["Fake", "Real"], y=[1-confidence, confidence])])
-            fig.update_layout(title="Mean model scores across sampled frames", yaxis_title="Model score")
-            st.plotly_chart(fig, use_container_width=True)
-        except ImportError:
-            st.warning("Video inference requires the optional TensorFlow dependencies. "
-                       "Install requirements-video.txt to enable it.")
-        except Exception as exc:
-            st.error(f"Video prediction could not be completed: {exc}")
-        finally:
-            if video_path is not None:
-                video_path.unlink(missing_ok=True)
+                if video_path is not None:
+                    video_path.unlink(missing_ok=True)
 
 # ---- Tab 5: Statistical Testing ----
 #with tabs[5]:
@@ -836,58 +826,13 @@ Epoch 10/10 - accuracy: 0.9421 - val_accuracy: 0.9661
 # ---- Tab 6: Conclusion ----
 with tabs[4]:
     st.header("🚀 Conclusion: AI & the Moon Landing")
-    st.caption("Original project summary. Missing category data and model artifacts have not been "
-               "recreated or revalidated by this repair.")
-
-    st.image("https://www.nasa.gov/wp-content/uploads/2023/03/gpn-2001-000014.jpg", 
-             caption="Small step, Big Impact", use_container_width=True)
-
     st.markdown("""
-    ### 🧪 Summary of Findings
-    
-    From the combined analysis of images and videos:
-    
-    - **200 grayscale images** were analyzed (real vs. fake) across six categories: *shadow, astronaut, surface, flag, horizon, and lander*.
-    - AI image analysis revealed significant **visual differences**:
-      - **Fake shadows** showed unnatural angle consistency (often near 90°).
-      - **Fake flags and astronauts** lacked natural texture complexity.
-      - **Surface and lander images** showed artificial contour patterns in fake images.
-    - Using **contour analysis, histograms, and texture metrics**, we found measurable inconsistencies in fake media.
-      
-    In video analysis:
-    - Frame-level features were used to detect fakeness via traditional ML (Random Forest).
-    - A pre-trained deepfake detection model was tested and validated.
-    - A **custom CNN trained with MobileNetV2** achieved **over 96% validation accuracy**, showing strong predictive confidence for real/fake video detection.
-    
-    ---
-    
-    ### 🤖 How AI Helps Verify Historical Events
-    
-    AI provides an **objective, scalable, and evidence-driven approach** to analyzing historical media. In this project, AI enabled us to:
-    
-    - Detect statistical patterns that humans miss (e.g., contour complexity, edge density).
-    - Quantitatively compare **real vs fake visual artifacts** across hundreds of samples.
-    - Apply deep learning models to **validate the authenticity** of both images and videos.
-    
-    AI also plays a critical role in **combatting misinformation** by:
-    - Highlighting inconsistencies in synthetic media
-    - Verifying archival evidence using forensics
-    - Automating large-scale analysis of visual and textual claims
-    
-    ---
-    
-    ### 🌕 Final Verdict
-    
-    Based on:
-    - Measurable image inconsistencies in fake content
-    - High-performing AI models detecting authenticity
-    - Scientific and historical corroboration
-    
-    > **We conclude with high confidence that the Moon landing was not faked.**
-    
-    The evidence, both human and AI-analyzed, overwhelmingly supports the authenticity of the 1969 Apollo 11 mission and subsequent Moon landings.
-    
-    ---
-    
-    > 🧠 *"AI doesn’t just detect fakes—it helps protect the truth."*
+    This project compares real-labelled and synthetic-labelled samples using image features and an experimental video-frame classifier.
+
+    - **Image analysis:** six categories of restored feature arrays, shown as 11 distributions, plus repository image statistics.
+    - **Video-frame data:** 1,497 training frames (90 Fake / 1,407 Real) and 383 validation frames (48 fake / 335 real), recovered from the original dataset archive.
+    - **Interactive prediction:** the restored MobileNetV2-based model classifies sampled video frames and displays their mean score.
+    - **Recorded experiments:** the training logs and Random Forest report shown above are historical project records, not newly reproduced evaluation results.
+
+    All 383 supplied validation frames are byte-identical to frames present in the training split. Therefore the recorded validation accuracy is not an independent held-out evaluation. A fresh split by source video, with duplicates removed, is required to measure generalization. These exploratory results do not independently verify a historical event.
     """)

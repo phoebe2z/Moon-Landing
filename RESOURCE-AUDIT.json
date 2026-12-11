@@ -1,0 +1,23 @@
+{
+  "frame_counts": {
+    "train/Fake": 90,
+    "train/Real": 1407,
+    "val/Fake": 48,
+    "val/Real": 335
+  },
+  "total_decoded": 1880,
+  "validation_frames_exactly_repeated_from_train": 383,
+  "model_sha256": "6b39f6b3af1190e8be7002d98ce9177122a720bfdd80ce1501d2f828667d3370",
+  "source_zip_sha256": "6bad405162bfad32e1fd42f058582d02f22d568fc647f388188cb9a689dddebb",
+  "model_saved_keras_version": "3.10.0",
+  "input_shape": [
+    null,
+    224,
+    224,
+    3
+  ],
+  "output_activation": "sigmoid",
+  "output_units": 1,
+  "tested_tensorflow_version": "2.20.0",
+  "validation": "6 regression tests passed, including actual model inference and dashboard video upload"
+}
